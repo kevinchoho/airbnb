@@ -4,6 +4,12 @@
 -- | 302750   |
 -- +----------+
 
-SELECT COUNT(*) AS total_reviews
-FROM reviews;
+DROP TABLE IF EXISTS reviews; 
+.mode csv                    
+.import reviews.csv reviews
+SELECT COUNT(*) AS total_reviews 
+FROM reviews 
+WHERE id NOT LIKE 'id';  
+
+
 
