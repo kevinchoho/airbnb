@@ -12,4 +12,10 @@
 -- | Private room in townhouse           | 3        |
 -- +-------------------------------------+----------+
 
-
+SELECT
+  property_type,
+  COUNT(*) AS count
+FROM listings
+WHERE LOWER(neighborhood) = 'hyde park'
+GROUP BY property_type
+ORDER BY count DESC;
