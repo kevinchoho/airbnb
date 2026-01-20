@@ -13,3 +13,9 @@
 -- | Beverly                |
 
 
+DROP TABLE IF EXISTS listings;
+.mode csv
+.import listings.csv listings
+SELECT DISTINCT neighborhood 
+FROM listings
+ORDER BY neighborhood ASC;
