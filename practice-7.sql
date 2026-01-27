@@ -17,12 +17,8 @@
 -- | Entire villa                        | 75       | 2021-10-12                 |
 
 
-SELECT
-  l.property_type,
-  COUNT(r.id)        AS number_of_reviews,
-  MAX(r.date)        AS latest_review_date
-FROM listings l
-JOIN reviews r
-  ON l.id = r.listing_id
-GROUP BY l.property_type
-ORDER BY l.property_type;
+SELECT property_type, COUNT(*), MAX(date)
+FROM listings
+JOIN reviews ON listings.id = reviews.listing_id
+GROUP BY property_type
+ORDER BY property_type;
