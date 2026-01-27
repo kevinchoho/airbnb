@@ -12,10 +12,8 @@
 -- | Private room in townhouse           | 3        |
 -- +-------------------------------------+----------+
 
-SELECT
-  property_type,
-  COUNT(*) AS count
+SELECT property_type, COUNT(*) 
 FROM listings
-WHERE LOWER(neighborhood) = 'hyde park'
-GROUP BY property_type
-ORDER BY count DESC;
+WHERE neighbourhood_cleansed = 'Hyde Park'
+GROUP BY property_type;
+
