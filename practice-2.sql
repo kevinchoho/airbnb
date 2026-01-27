@@ -20,14 +20,6 @@
 -- | https://www.airbnb.com/rooms/25682427 | 16           |
 
 
-
-query = """
-SELECT
-    listing_url,
-    accommodates
-FROM read_csv_auto('listings.csv')
-WHERE accommodates >= 16
-ORDER BY listing_url;
-"""
-result = duckdb.query(query).df()
-print(result)
+SELECT listing_url, accommodates
+FROM listings
+WHERE accommodates = 16;
